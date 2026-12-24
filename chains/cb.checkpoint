@@ -1,6 +1,6 @@
 sampler:
   mcmc:
     converged: true
-    Rminus1_last: 0.0058266404913928285
+    Rminus1_last: 0.008069291065881149
     burn_in: 0
     mpi_size: 1

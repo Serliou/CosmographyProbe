@@ -1,29 +1,27 @@
-# README
+# Cosmography MCMC with Cobaya
 
-This code project uses Cobaya with cosmological data including SNIa, OHD, and DESI BAO to constrain cosmography parameters via MCMC in support of the paper “Model-independent cosmology for undergraduates: Cosmography, MCMC and the Hubble tension.”
+This project uses **Cobaya** with cosmological data including **SNIa**, **OHD**, and **DESI BAO** to constrain cosmography parameters via MCMC. It supports the paper **“Cosmography for Undergraduates: MCMC and the Hubble Tension”**.
 
-## Project Structure
-
-This project mainly consists of four parts:
+## Repository Structure
 
 ```text
 .
 ├── code/      # Program code
 ├── data/      # Data files
 ├── chains/    # MCMC chains
-└── results/   # Results from running figures.ipynb
+└── results/   # Results figures
 ```
 
 - `code/`: Stores program code.
 - `data/`: Stores data files.
 - `chains/`: Stores MCMC chains.
-- `results/`: Stores the results obtained by running `figures.ipynb`.
+- `results/`: Stores the result figures.
 
 ## Description of the `code/` Folder
 
 ### `Pantheon+.py`
 
-`code/Pantheon+.py` is used to process the SNIa Pantheon+ sample data files. This script will:
+`code/Pantheon+.py` processes the SNIa Pantheon+ sample data files. This script will:
 
 - Remove the SH0ES-calibrated supernova data;
 - Apply a redshift cutoff, keeping data with `z > 0.01`.
@@ -32,39 +30,26 @@ Both the new and old Pantheon+ data are stored in the `data/` folder.
 
 ### `likelihood.py`
 
-`code/likelihood.py` defines the likelihood functions used to constrain the Cosmography parameters with the following observational data:
+`code/likelihood.py` defines the likelihood function for constraining cosmography parameters using:
 
-- SNIa
-- OHD
-- BAO
+- 1580 Pantheon+ SNIa samples;
+- 32 cosmic chronometer measurements (observational Hubble data, OHD);
+- DESI DR2 baryon acoustic oscillation (BAO) data.
 
-### Main Program
+`likelihood_cup.py` and `likelihood_cup_p5.py` define the likelihood functions after applying redshift cuts to the above data. Their corresponding main programs are `real.ipynb`, `real_cut.ipynb`, and `real_cut_0.5.ipynb`, respectively.
 
-The main program is used for MCMC sampling with Cobaya. The main program contains the following three files:
+`mock_test.ipynb`, `mock_test_cut.ipynb`, and `mock_test_cut_0.5.ipynb` are the corresponding mock programs based on the ΛCDM model. `diagnostic1.ipynb` and `diagnostic.ipynb` are diagnostic programs for the OHD+BAO combination. `figures.ipynb` and `figures1.ipynb` are plotting programs, and their results are saved in the `results/` folder.
 
-- `main.ipynb`
-- `main.py`
-- `main.yaml`
+## Installation
 
-You can choose any one of them to run according to your preference.
-
-Before running the main program, Cobaya needs to be installed in advance. For installation instructions, please refer to the official documentation:
+Cobaya must be installed before running the main programs. Please refer to the official installation documentation:
 
 https://cobaya.readthedocs.io/en/latest/installation.html
 
-### `figures.ipynb`
-
-`code/figures.ipynb` contains the plotting code, which is used to plot:
-
-- Contour plots;
-- The posterior distribution of the Hubble constant.
-
-After running `figures.ipynb`, the generated results are saved in the `results/` folder.
-
 ## Suggested Running Workflow
 
-1. Install Cobaya by referring to the official installation documentation.
-2. Make sure the required data are prepared in `data/`; if necessary, first run `code/Pantheon+.py` to process the Pantheon+ data.
-3. Choose one of `main.ipynb`, `main.py`, and `main.yaml` to run the MCMC sampling.
+1. Install Cobaya according to the official installation documentation.
+2. Ensure the required data are prepared in `data/`; if necessary, first run `code/Pantheon+.py` to process the Pantheon+ data.
+3. Choose one of the `*.ipynb` notebooks to run MCMC sampling.
 4. The MCMC chains are stored in `chains/`.
-5. Run `code/figures.ipynb` to plot the contour plots and the Hubble constant posterior distribution. The results are saved in `results/`.
+5. Run `code/figures.ipynb` to plot the contour plots. The results are saved in `results/`.
