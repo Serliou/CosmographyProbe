@@ -1,0 +1,23 @@
+likelihood:
+  sn: import_module('lcdmlike').snlike
+  cc: import_module('lcdmlike').cclike
+  bao: import_module('lcdmlike').baolike
+params:
+  H0:
+    prior:
+      min: 50
+      max: 90
+    latex: H_0
+  Omm:
+    prior:
+      min: 0.0
+      max: 0.5
+    ref: 0.3
+    latex: \Omega_m
+sampler:
+  mcmc:
+    burn_in: 100
+    max_tries: 50000
+    max_samples: 50000
+    learn_proposal: true
+output: lcdm

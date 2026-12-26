@@ -1,44 +1,49 @@
 # Cosmography MCMC with Cobaya
 
-This project uses **Cobaya** with cosmological data including **SNIa**, **OHD**, and **DESI BAO** to constrain cosmography parameters via MCMC. It supports the paper **“Cosmography for Undergraduates: MCMC and the Hubble Tension”**.
+This project uses **Cobaya** with cosmological data including **SNIa**, **OHD**, and **DESI BAO** to constrain cosmography parameters via MCMC. It supports the paper **“Cosmography for Undergraduates: MCMC, Model Dependence and the Hubble Tension”**.
 
 ## Repository Structure
 
-```text
-.
-├── code/      # Program code
-├── data/      # Data files
-├── chains/    # MCMC chains
-└── results/   # Results figures
-```
+    .
+    ├── code/      # Program code
+    ├── data/      # Data files
+    ├── chains/    # MCMC chains
+    └── results/   # Result figures
 
-- `code/`: Stores program code.
-- `data/`: Stores data files.
-- `chains/`: Stores MCMC chains.
-- `results/`: Stores the result figures.
+- `code/`: Program code and notebooks.
+- `data/`: Input and processed data files.
+- `chains/`: Output MCMC chains.
+- `results/`: Result figures and plots.
 
-## Description of the `code/` Folder
+## Description of `code/`
 
-### `Pantheon+.py`
+### Data Processing & Likelihoods
 
-`code/Pantheon+.py` processes the SNIa Pantheon+ sample data files. This script will:
+| File | Description |
+| --- | --- |
+| `Pantheon+.py` | Processes the Pantheon+ SNIa sample: removes SH0ES-calibrated supernova data and keeps data with `z > 0.01`. Both new and old Pantheon+ data are stored in `data/`. |
+| `likelihood.py` | Defines the likelihood for constraining cosmography parameters using 1580 Pantheon+ SNIa samples, 32 cosmic chronometer (OHD) measurements, and DESI DR2 BAO data. |
+| `likelihood_cut.py`, `likelihood_cut_p5.py` | Define the likelihood functions after applying redshift cuts to the datasets above. |
+| `lcdmlike.py` | Defines the likelihood function for the flat ΛCDM model using the three datasets. |
 
-- Remove the SH0ES-calibrated supernova data;
-- Apply a redshift cutoff, keeping data with `z > 0.01`.
+### MCMC Main Programs
 
-Both the new and old Pantheon+ data are stored in the `data/` folder.
+| File | Description |
+| --- | --- |
+| `real.ipynb`, `real_cut.ipynb`, `real_cut_0.5.ipynb` | Real-data MCMC main programs corresponding to `likelihood.py`, `likelihood_cut.py`, and `likelihood_cut_p5.py`, respectively. |
+| `lcdmtest.ipynb` | MCMC main program for the flat ΛCDM model using `lcdmlike.py`. |
+| `fixrd.ipynb` | Real-data MCMC main program with the sound horizon `r_d` fixed. |
+| `mock_test.ipynb`, `mock_test_cut.ipynb`, `mock_test_cut_0.5.ipynb` | ΛCDM-based mock MCMC programs corresponding to the three likelihood configurations. |
+| `mock_fixrd.ipynb` | Mock MCMC main program with the sound horizon `r_d` fixed. |
+| `versus.ipynb` | Comparative MCMC main program for different `j0` or `s0` priors. |
+| `main.ipynb` | General MCMC main notebook / execution template. |
 
-### `likelihood.py`
+### Diagnostics & Plotting
 
-`code/likelihood.py` defines the likelihood function for constraining cosmography parameters using:
-
-- 1580 Pantheon+ SNIa samples;
-- 32 cosmic chronometer measurements (observational Hubble data, OHD);
-- DESI DR2 baryon acoustic oscillation (BAO) data.
-
-`likelihood_cup.py` and `likelihood_cup_p5.py` define the likelihood functions after applying redshift cuts to the above data. Their corresponding main programs are `real.ipynb`, `real_cut.ipynb`, and `real_cut_0.5.ipynb`, respectively.
-
-`mock_test.ipynb`, `mock_test_cut.ipynb`, and `mock_test_cut_0.5.ipynb` are the corresponding mock programs based on the ΛCDM model. `diagnostic1.ipynb` and `diagnostic.ipynb` are diagnostic programs for the OHD+BAO combination. `figures.ipynb` and `figures1.ipynb` are plotting programs, and their results are saved in the `results/` folder.
+| File | Description |
+| --- | --- |
+| `diagnostic.ipynb`, `diagnostic1.ipynb` | Diagnostic programs for the OHD+BAO combination. |
+| `figures.ipynb`, `figures2.ipynb` | Plotting programs; outputs are saved in `results/`. |
 
 ## Installation
 
@@ -51,5 +56,5 @@ https://cobaya.readthedocs.io/en/latest/installation.html
 1. Install Cobaya according to the official installation documentation.
 2. Ensure the required data are prepared in `data/`; if necessary, first run `code/Pantheon+.py` to process the Pantheon+ data.
 3. Choose one of the `*.ipynb` notebooks to run MCMC sampling.
-4. The MCMC chains are stored in `chains/`.
-5. Run `code/figures.ipynb` to plot the contour plots. The results are saved in `results/`.
+4. MCMC chains are stored in `chains/`.
+5. Run `code/figures.ipynb` (or `code/figures2.ipynb`) to plot contour figures; results are saved in `results/`.
